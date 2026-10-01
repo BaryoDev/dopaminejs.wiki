@@ -57,16 +57,19 @@ import { getSoundPack } from 'dopaminejs-plugin-sound-packs';
 const sound = new SoundManager();
 const pack = getSoundPack('retro');
 
+// Returns a function that cancels the notes not played yet.
 function playPackSound(sound, def) {
     if (def.type === 'tone') {
         sound.playTone(def.frequency, def.duration, def.waveform, def.volume);
-        return;
+        return () => {};
     }
+    const timers = [];
     let delay = 0;
     for (const note of def.notes) {
-        setTimeout(() => sound.playTone(note.frequency, note.duration, def.waveform, def.volume), delay * 1000);
+        timers.push(setTimeout(() => sound.playTone(note.frequency, note.duration, def.waveform, def.volume), delay * 1000));
         delay += note.duration;
     }
+    return () => timers.forEach(clearTimeout);
 }
 
 rewards.on('xp_gained', () => playPackSound(sound, pack.xp));
@@ -75,3 +78,5 @@ rewards.on('achievement_unlocked', () => playPackSound(sound, pack.achievement))
 ```
 
 `playTone` respects the mute flag and the master volume.
+
+`sound.destroy()` does not know about the helper's timers. Call the returned function before it, or a late note calls `playTone` and opens a new audio context.
