@@ -205,4 +205,4 @@ emitter.play('confetti');
 
 - [Writing a Plugin](Writing-a-Plugin)
 - [Events](Events)
-- [Known Gaps](Known-Gaps) for the type declarations that differ from this page
+- [Known Gaps](Known-Gaps)

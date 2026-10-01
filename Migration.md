@@ -1,5 +1,17 @@
 # Migration
 
+## To 2.3.1
+
+Types only. The engine declarations now match the runtime, so TypeScript code written against the old ones stops compiling at these points. That code was already reading `undefined` when run.
+
+| Was declared | Now declared |
+|---|---|
+| `GameObject.position: Vector2`, `scale: Vector2` | `x`, `y`, `scale: { x, y }`, `parent` |
+| `Collider.getBounds()` as `{ x, y, width, height }` | `{ left, right, top, bottom }` for a box, `{ x, y, radius }` for a circle |
+| `Physics.checkOverlap(source, targetTag): GameObject \| null` | `checkOverlap(source, targetTag?): Collider[]` |
+
+Also declared now: `Collider.tag`, `ParticleConfig.angle`, and `ParticleConfig.color` as a string or a list of strings.
+
 ## To 2.3.0
 
 The core changes are additive. Three behaviours changed that code may depend on.

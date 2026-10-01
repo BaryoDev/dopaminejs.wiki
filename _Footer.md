@@ -1,1 +1,1 @@
-DopamineJS 2.3.0. [Repo](https://github.com/BaryoDev/dopaminejs), [npm](https://www.npmjs.com/package/dopaminejs), [changelog](https://github.com/BaryoDev/dopaminejs/blob/main/CHANGELOG.md), [issues](https://github.com/BaryoDev/dopaminejs/issues).
+DopamineJS 2.3.1. [Repo](https://github.com/BaryoDev/dopaminejs), [npm](https://www.npmjs.com/package/dopaminejs), [changelog](https://github.com/BaryoDev/dopaminejs/blob/main/CHANGELOG.md), [issues](https://github.com/BaryoDev/dopaminejs/issues).

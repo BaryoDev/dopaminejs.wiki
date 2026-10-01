@@ -46,7 +46,7 @@ rewards.getXPForNextLevel();
 
 | Package | Version | Page |
 |---|---|---|
-| `dopaminejs` | 2.3.0 | this wiki |
+| `dopaminejs` | 2.3.1 | this wiki |
 | `dopaminejs-plugin-ecosystem` | 2.0.0 | [Plugin: Ecosystem](Plugin-Ecosystem) |
 | `dopaminejs-plugin-feedback-effects` | 1.0.2 | [Plugin: Feedback Effects](Plugin-Feedback-Effects) |
 | `dopaminejs-plugin-debug-overlay` | 1.0.1 | [Plugin: Debug Overlay](Plugin-Debug-Overlay) |

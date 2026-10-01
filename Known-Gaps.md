@@ -1,20 +1,10 @@
 # Known Gaps
 
-Things the code does not do, or does differently from what a name or a type suggests. Checked against 2.3.0. Each pairs with the page that covers the feature.
+Things the code does not do, or does differently from what a name or a type suggests. Checked against 2.3.1. Each pairs with the page that covers the feature.
 
-## Engine type declarations differ from the runtime
+## Type declarations
 
-`types/index.d.ts` is checked for which names it declares, not for every member's shape. Three engine members are declared differently from how they behave:
-
-| Member | Declared | Runtime |
-|---|---|---|
-| `GameObject` position | `position: Vector2` | `x` and `y` on the object |
-| `Collider.getBounds()` | `{ x, y, width, height }` | `{ left, right, top, bottom }` for a box, `{ x, y, radius }` for a circle |
-| `Physics.checkOverlap()` | `GameObject \| null` | an array of colliders |
-
-`ParticleConfig` also leaves out `angle` and types `color` as a string only. The runtime accepts an array of strings.
-
-The runtime is what the [Engine](Engine) and [Particles](Particles) pages describe. In TypeScript, a cast is needed at those three points for now.
+`types/index.d.ts` is written by hand. A test checks which names it declares, and the engine shapes fixed in 2.3.1 are pinned by a runtime test. Other member shapes are not checked against the runtime, so report a mismatch if you find one.
 
 ## Physics
 
@@ -55,4 +45,4 @@ The runtime is what the [Engine](Engine) and [Particles](Particles) pages descri
 
 ## Docs in the repo
 
-`docs/MIGRATION.md` shows a sound pack passed as `customSounds` and a `setSoundPack` call. Neither works. The [Migration](Migration) page here is the corrected version.
+`docs/MIGRATION.md` on `main` is corrected. The copy of the themes README on npm (`dopaminejs-themes` 1.0.1) still does not say that the core stylesheet ignores the theme variables. See [Themes](Themes).
