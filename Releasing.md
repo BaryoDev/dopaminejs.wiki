@@ -44,6 +44,16 @@ A dry run also prints the OIDC claims the run presents and asks the registry for
 
 Any response other than 201 fails the dry run and names the package. Do a dry run before the first release of a new package.
 
+## Releasing a package without a core release
+
+When the core version does not change, its tag already exists and there is nothing to push. Bump the package, merge to `main`, do a dry run, then run the workflow on `main` with **dry run** unchecked:
+
+```bash
+gh workflow run publish.yml --ref main -f dry_run=false
+```
+
+The tag check is skipped because the run is not on a tag. `dopaminejs-themes` 1.0.2 was published this way.
+
 ## Trusted Publisher records
 
 Each published package has a record on npm that names this repo and the workflow file `publish.yml`.

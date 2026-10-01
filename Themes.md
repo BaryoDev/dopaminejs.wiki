@@ -1,6 +1,6 @@
 # Themes
 
-`dopaminejs-themes` 1.0.1.
+`dopaminejs-themes` 1.0.2.
 
 ```bash
 npm install dopaminejs-themes

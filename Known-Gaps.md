@@ -45,4 +45,4 @@ Things the code does not do, or does differently from what a name or a type sugg
 
 ## Docs in the repo
 
-`docs/MIGRATION.md` on `main` is corrected. The copy of the themes README on npm (`dopaminejs-themes` 1.0.1) still does not say that the core stylesheet ignores the theme variables. See [Themes](Themes).
+`docs/MIGRATION.md` on `main` is corrected, and the themes README on npm (`dopaminejs-themes` 1.0.2) says that the core stylesheet does not read the theme variables. See [Themes](Themes).
