@@ -35,14 +35,14 @@ Running the workflow again after a partial failure is safe. Packages already pub
 
 Run the workflow from the Actions tab with **dry run** checked (the default). It does everything except publish, and lists what would be published.
 
-A dry run also prints the OIDC claims the run presents and asks the registry for a token for `dopaminejs`, `dopaminejs-themes` and `dopaminejs-plugin-webgl-particles`:
+A dry run also prints the OIDC claims the run presents and asks the registry for a token for every package that is not private:
 
 | Response | Meaning |
 |---|---|
 | `HTTP 201` | Trusted Publishing is set up for that package |
 | `HTTP 404`, package not found | No Trusted Publisher record for that package name, even if the package is on npm |
 
-Do a dry run before the first release of a new package.
+Any response other than 201 fails the dry run and names the package. Do a dry run before the first release of a new package.
 
 ## Trusted Publisher records
 
