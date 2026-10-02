@@ -57,7 +57,7 @@ sound.play('coin');
 
 Decoding needs an audio context, and the context only starts on the first `play` or `playTone`. Files registered before that are fetched when it starts. Files registered after are fetched at once.
 
-`preloadSounds({ key: url })` fetches a map and resolves when every file has settled. It does nothing before the audio context exists, and it does not register the keys. Use `registerSound` or the `customSounds` option for anything set up at page load.
+`preloadSounds({ key: url })` fetches a map and resolves when every file has settled. Since 2.4.0 it registers each key. Called before the audio context exists it resolves at once without fetching, and the files load when the context starts, as with `registerSound`. Before 2.4.0 the keys were not registered and a later `play(key)` did not find the sound.
 
 `play(key)` looks for:
 

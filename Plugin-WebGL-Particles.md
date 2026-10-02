@@ -1,6 +1,6 @@
 # Plugin: WebGL Particles
 
-`dopaminejs-plugin-webgl-particles` 1.1.1.
+`dopaminejs-plugin-webgl-particles` 1.1.2.
 
 ```bash
 npm install dopaminejs-plugin-webgl-particles
@@ -26,7 +26,7 @@ Particles only move while the kernel loop runs. Call `game.start()`.
 
 ## No WebGL
 
-When the browser has no WebGL, the plugin logs an error and registers nothing. `systems.get('particles')` is then `undefined`. The log line mentions a canvas fallback, but the plugin does not set one up. Check for the system and fall back yourself:
+When the browser has no WebGL, the plugin logs an error and registers nothing. `systems.get('particles')` is then `undefined`, unless a `particles` system was already registered, which is left in place. There is no canvas fallback. (1.1.1 and older logged that one was used. 1.1.2 does not.) Check for the system and fall back yourself:
 
 ```javascript
 const particles = game.kernel.systems.get('particles') ?? new ParticleSystem();
@@ -103,9 +103,8 @@ game.kernel.systems.register('particles', new WebGLParticleSystem({
 
 ## Removing it
 
-The plugin's `destroy` is empty. Unregister the system yourself:
-
 ```javascript
 game.kernel.plugins.remove('webgl-particles');
-game.kernel.systems.unregister('particles');
 ```
+
+With `dopaminejs` 2.4.0 or newer this also unregisters the `particles` system. The plugin's `destroy` is empty, so on an older core call `game.kernel.systems.unregister('particles')` too.

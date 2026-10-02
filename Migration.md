@@ -1,5 +1,17 @@
 # Migration
 
+## To 2.4.0
+
+No breaking changes. Code that worked around the old behaviour can drop the workaround.
+
+| Before | 2.4.0 |
+|---|---|
+| Nothing emitted `collision_enter` or `collision_exit` | Physics emits both on the kernel event bus with `{ a, b }` |
+| `plugins.remove(name)` left the plugin's systems registered | Systems registered during `init()` are unregistered. A `systems.unregister` call after it is now a no-op |
+| `preloadSounds` before the audio context did not register its keys | Keys are registered and load when the context starts |
+
+`dopaminejs-plugin-webgl-particles` 1.1.2 changes one log line: without WebGL it no longer says a canvas fallback is used.
+
 ## To 2.3.1
 
 Types only. The engine declarations now match the runtime, so TypeScript code written against the old ones stops compiling at these points. That code was already reading `undefined` when run.

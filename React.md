@@ -48,7 +48,7 @@ The provider creates one `RewardSystem` when it mounts. Later changes to `config
 | `level`, `xp` | From the player |
 | `progress` | 0 to 1 inside the current level |
 | `achievements` | Unlocked achievements |
-| `addXP(amount)` | The reason argument is not passed through |
+| `addXP(amount, reason?)` | The reason reaches `xp_gained` |
 | `recordGame(gameName, result)` | |
 | `unlockAchievement(id)` | |
 

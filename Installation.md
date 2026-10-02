@@ -30,7 +30,7 @@ The default export is the [Dopamine facade](Dopamine-Facade). It exists for v1 c
 
 ## TypeScript
 
-Declarations ship in the package (`types/index.d.ts`). No `@types` package is needed. They are written by hand, and a test checks that they declare exactly what the module exports. See [Known Gaps](Known-Gaps) for three engine members where the declared shape differs from the runtime.
+Declarations ship in the package (`types/index.d.ts`). No `@types` package is needed. They are written by hand, and a test checks that they declare exactly what the module exports. The engine shapes are pinned by a runtime test since 2.3.1.
 
 ## Stylesheet
 

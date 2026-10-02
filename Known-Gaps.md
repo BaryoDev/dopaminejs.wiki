@@ -1,6 +1,6 @@
 # Known Gaps
 
-Things the code does not do, or does differently from what a name or a type suggests. Checked against 2.3.1. Each pairs with the page that covers the feature.
+Things the code does not do, or does differently from what a name or a type suggests. Checked against 2.4.0. Each pairs with the page that covers the feature.
 
 ## Type declarations
 
@@ -9,8 +9,7 @@ Things the code does not do, or does differently from what a name or a type sugg
 ## Physics
 
 - Box against circle is never detected.
-- `onCollisionEnter` fires every fixed step while two colliders overlap, not once on entry. There is no exit callback.
-- `EventBus.Events.COLLISION_ENTER` and `COLLISION_EXIT` exist as constants. Nothing emits them.
+- `onCollisionEnter` on a component fires every fixed step while two colliders overlap, not once on entry, and components get no exit callback. For once per overlap, listen for `collision_enter` and `collision_exit` on the kernel event bus (2.4.0). See [Engine](Engine).
 - `raycast` returns `null`. `setGravity` does nothing.
 - Every pair of colliders is tested each step.
 
@@ -20,13 +19,14 @@ Things the code does not do, or does differently from what a name or a type sugg
 
 ## Sound
 
-- `preloadSounds` does nothing before the audio context exists (before the first `play` or `playTone`), and it does not register its keys. Use `registerSound` at page load. See [Sound](Sound).
+- `preloadSounds` called before the audio context exists (before the first `play` or `playTone`) resolves without fetching anything. Since 2.4.0 it registers its keys, so the files load when the context starts. See [Sound](Sound).
 - Sound packs are tone definitions. Nothing in the core consumes them, and `SoundManager` has no `setSoundPack`. See [Plugin: Sound Packs](Plugin-Sound-Packs).
 
 ## Plugins
 
-- `plugins.remove(name)` does not unregister systems. `FeedbackPlugin`, `WebGLParticlePlugin` and `HowlerAudioPlugin` leave their system registered. Call `systems.unregister` too.
-- `WebGLParticlePlugin` registers nothing when WebGL is missing. Its log line mentions a canvas fallback that it does not set up.
+- `plugins.remove(name)` unregisters the systems the plugin registered during `init()` (2.4.0). Two cases are not tracked: a system registered after `init()`, and one registered while two `useAsync()` inits overlapped. Those stay the plugin's to unregister in `destroy()`.
+- `WebGLParticlePlugin` registers nothing when WebGL is missing. There is no canvas fallback.
+- Removing `HowlerAudioPlugin` does not bring back an `audio` system it replaced.
 - The WebGL particle system has no sprites, no `fire` and no `starBurst`, so it cannot be passed to `GameUI`.
 - `BattlePassPlugin` keeps announced tiers in memory. They fire again after a reload.
 - `RewardMiddleware` is not connected to `RewardSystem`. You call it yourself.
@@ -34,7 +34,7 @@ Things the code does not do, or does differently from what a name or a type sugg
 
 ## React
 
-`dopaminejs-react` is not on npm. Its `addXP` drops the reason argument. See [React](React).
+`dopaminejs-react` is not on npm. See [React](React).
 
 ## Rewards
 

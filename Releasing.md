@@ -10,8 +10,8 @@ Publishing is tag driven. The `Publish` workflow (`.github/workflows/publish.yml
 4. Tag with the core package's version and push the tag:
 
 ```bash
-git tag v2.3.1
-git push origin v2.3.1
+git tag v2.4.0
+git push origin v2.4.0
 ```
 
 The tag must equal `v` plus the version in `packages/dopaminejs/package.json`, or the run fails before publishing.

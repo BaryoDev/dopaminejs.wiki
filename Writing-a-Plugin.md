@@ -36,14 +36,14 @@ game.kernel.systems.get('combo');
 |---|---|
 | `use(plugin)` | Throws if `name` or `init` is missing. A name already loaded is skipped with a warning. |
 | `useAsync(plugin)` | Same, and awaits `init`. |
-| `remove(name)` | Calls `plugin.destroy()` and emits `plugin_unloaded`. |
+| `remove(name)` | Calls `plugin.destroy()`, unregisters the systems the plugin registered in `init`, and emits `plugin_unloaded`. |
 | `get(name)`, `has(name)` | Lookup |
 | `getPluginNames()`, `getLoadOrder()` | Lists |
 | `clear()` | Removes every plugin, last loaded first |
 
 If `init` throws, the systems it had registered are unregistered and the error is rethrown. The plugin is not left half loaded.
 
-`remove` does not unregister systems for you. A plugin that registers a system must unregister it in `destroy`, as in the example above.
+Since 2.4.0 `remove` unregisters the systems a plugin registered during `init`. A system that something else has replaced since is left alone. Two cases are not tracked: a system registered after `init` returned, and one registered while two `useAsync` inits overlapped. Unregister in `destroy` anyway, as in the example above. It covers both cases and older cores, and unregistering twice is harmless.
 
 ## Systems
 

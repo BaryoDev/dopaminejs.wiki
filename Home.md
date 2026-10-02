@@ -46,11 +46,11 @@ rewards.getXPForNextLevel();
 
 | Package | Version | Page |
 |---|---|---|
-| `dopaminejs` | 2.3.1 | this wiki |
+| `dopaminejs` | 2.4.0 | this wiki |
 | `dopaminejs-plugin-ecosystem` | 2.0.0 | [Plugin: Ecosystem](Plugin-Ecosystem) |
 | `dopaminejs-plugin-feedback-effects` | 1.0.2 | [Plugin: Feedback Effects](Plugin-Feedback-Effects) |
 | `dopaminejs-plugin-debug-overlay` | 1.0.1 | [Plugin: Debug Overlay](Plugin-Debug-Overlay) |
-| `dopaminejs-plugin-webgl-particles` | 1.1.1 | [Plugin: WebGL Particles](Plugin-WebGL-Particles) |
+| `dopaminejs-plugin-webgl-particles` | 1.1.2 | [Plugin: WebGL Particles](Plugin-WebGL-Particles) |
 | `dopaminejs-plugin-howler-audio` | 1.0.0 | [Plugin: Howler Audio](Plugin-Howler-Audio) |
 | `dopaminejs-plugin-sound-packs` | 1.0.0 | [Plugin: Sound Packs](Plugin-Sound-Packs) |
 | `dopaminejs-themes` | 1.0.2 | [Themes](Themes) |

@@ -58,12 +58,11 @@ Confetti without text. The count is capped at 500, because each piece is a game 
 
 ## Removing it
 
-The plugin has no `destroy`. `plugins.remove('feedback-effects')` leaves the `feedback` system registered. Unregister it yourself:
-
 ```javascript
 game.kernel.plugins.remove('feedback-effects');
-game.kernel.systems.unregister('feedback');
 ```
+
+With `dopaminejs` 2.4.0 or newer this also unregisters the `feedback` system. The plugin has no `destroy`, so on an older core call `game.kernel.systems.unregister('feedback')` too.
 
 ## Other exports
 

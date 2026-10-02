@@ -46,9 +46,8 @@ const id = audio.play('music', { loop: true, volume: 0.4 });
 
 ## Removing it
 
-`plugins.remove('howler-audio')` does not unregister the system. Do both:
-
 ```javascript
-game.kernel.plugins.remove('howler-audio');
-game.kernel.systems.unregister('audio');   // unloads every Howl
+game.kernel.plugins.remove('howler-audio');   // unloads every Howl
 ```
+
+With `dopaminejs` 2.4.0 or newer this also unregisters the `audio` system. On an older core call `game.kernel.systems.unregister('audio')` too. An `audio` system the plugin replaced on install is not restored.

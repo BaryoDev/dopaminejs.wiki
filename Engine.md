@@ -155,9 +155,19 @@ const hits = game.physics.checkOverlap(playerCollider, 'enemy');   // array of c
 - A collider is centred on its object and registers itself with physics.
 - Box against box and circle against circle are detected. Box against circle is not.
 - Every pair is tested each fixed step, so cost grows with the square of the collider count.
-- While two colliders overlap, `onCollisionEnter(other)` is called on both objects' components every fixed step. There is no exit callback.
+- While two colliders overlap, `onCollisionEnter(other)` is called on both objects' components every fixed step. Components get no exit callback.
+- Since 2.4.0 physics also emits `collision_enter` once when a pair starts to overlap and `collision_exit` once when it stops, or when one of the two colliders is removed. Both carry `{ a, b }`, the two colliders.
 - `getBounds()` returns `{ left, right, top, bottom }` for a box and `{ x, y, radius }` for a circle.
 - `raycast` returns `null` and `setGravity` does nothing.
+
+```javascript
+const onEnter = ({ a, b }) => {
+    if (a.tag === 'enemy' || b.tag === 'enemy') hurtPlayer();
+};
+
+game.kernel.events.on('collision_enter', onEnter);
+game.kernel.events.off('collision_enter', onEnter);
+```
 
 ## Sprites and animation
 

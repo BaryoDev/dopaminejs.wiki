@@ -53,10 +53,12 @@ Keep the callback in a variable. `off` needs the same function, and it removes e
 | `system_unregistered` | `{ name }` | `systems.unregister` |
 | `plugin_loaded` | `{ name, version }` | a plugin's `init` finished |
 | `plugin_unloaded` | `{ name }` | `plugins.remove` |
+| `collision_enter` | `{ a, b }` | two colliders start to overlap (2.4.0) |
+| `collision_exit` | `{ a, b }` | they stop overlapping, or one of them is removed (2.4.0) |
 
 `dt` is in seconds and capped at 0.1.
 
-`EventBus.Events` also declares `COLLISION_ENTER` and `COLLISION_EXIT`. Nothing emits them. Collisions reach components through `onCollisionEnter`. See [Engine](Engine).
+`a` and `b` are the two colliders, typed as `CollisionEvent`. Each event fires once per overlap. Components still get `onCollisionEnter` on every step while the pair overlaps. See [Engine](Engine).
 
 Other `EventBus` methods: `emit(event, data)`, `clear(event?)`, `hasListeners(event)`.
 
