@@ -34,7 +34,7 @@ Things the code does not do, or does differently from what a name or a type sugg
 
 ## React
 
-`dopaminejs-react` is not on npm. See [React](React).
+`dopaminejs-react` ships no TypeScript declarations. Its actions return `undefined` until the provider's effect has run. See [React](React).
 
 ## Rewards
 

@@ -71,9 +71,16 @@ npm trust github <package> --repository BaryoDev/dopaminejs --file publish.yml -
 
 The package has to exist on npm before a record can be added.
 
-## dopaminejs-react
+## A new package
 
-It has never been published, so it has no record. It is marked `"private": true` to keep it out of the tag run. To ship it: publish the first version, add its record, remove the `private` line, then bump and tag as usual.
+A package that has never been published has no record, and the dry run fails on it. Keep it `"private": true` until these are done, in order:
+
+1. Publish a first version by hand, as a prerelease: `npm publish --tag next --access public`.
+2. Add its record with the `npm trust` command above.
+3. Remove the `private` line, merge, and do a dry run. It should return `HTTP 201` for the package.
+4. Publish the real version from the workflow.
+
+`dopaminejs-react` 1.0.0 was published this way. Its hand-published bootstrap is `1.0.0-rc.0`.
 
 ## After the tag
 

@@ -54,7 +54,7 @@ rewards.getXPForNextLevel();
 | `dopaminejs-plugin-howler-audio` | 1.0.0 | [Plugin: Howler Audio](Plugin-Howler-Audio) |
 | `dopaminejs-plugin-sound-packs` | 1.0.0 | [Plugin: Sound Packs](Plugin-Sound-Packs) |
 | `dopaminejs-themes` | 1.0.2 | [Themes](Themes) |
-| `dopaminejs-react` | not on npm | [React](React) |
+| `dopaminejs-react` | 1.0.0 | [React](React) |
 
 ## Reference
 

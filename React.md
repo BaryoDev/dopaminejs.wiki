@@ -1,8 +1,12 @@
 # React
 
-`dopaminejs-react` is in the repo at `packages/dopaminejs-react`. It is not on npm yet, so `npm install dopaminejs-react` fails. This page describes the code as it stands, and a hook you can copy until the package ships.
+`dopaminejs-react` 1.0.0.
 
-It needs `react` 18 or newer and `dopaminejs` 2.x.
+```bash
+npm install dopaminejs dopaminejs-react
+```
+
+It needs `react` 18 or newer and `dopaminejs` 2.3.0 or newer. It ships no TypeScript declarations yet.
 
 ## What it provides
 
@@ -50,13 +54,13 @@ The provider creates one `RewardSystem` when it mounts. Later changes to `config
 | `achievements` | Unlocked achievements |
 | `addXP(amount, reason?)` | The reason reaches `xp_gained` |
 | `recordGame(gameName, result)` | |
-| `unlockAchievement(id)` | |
+| `unlockAchievement(id)` | Resolves `false` when the id is unknown or already unlocked |
 
 - Called outside a provider, the hook throws.
-- Until `init()` resolves, the state is `{ player: {}, level: 1, xp: 0, progress: 0, achievements: [] }`. An action called before the provider's effect has run returns `undefined`. After that it rejects until `init()` resolves.
+- Until `init()` resolves, the state is `{ player: {}, level: 1, xp: 0, progress: 0, achievements: [] }`. An action called before the provider's effect has run returns `undefined`, not a promise. A child's `useEffect` on first mount runs before it, so call actions from event handlers or check the result. After that it rejects until `init()` resolves.
 - The state refreshes on `xp_gained`, `level_up`, `achievement_unlocked` and `streak_updated`.
 
-## Until it is on npm
+## Without the package
 
 The same thing in your own code, with the core package only:
 

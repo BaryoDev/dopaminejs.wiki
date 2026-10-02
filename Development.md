@@ -41,7 +41,7 @@ packages/
     types/index.d.ts          hand-written declarations
     type-tests/               compile-time checks of the declarations
     tests/                    every test, including plugin and React tests
-  dopaminejs-react/           MIT, not published
+  dopaminejs-react/           MIT
   dopaminejs-themes/          MIT
   plugin-*/                   MIT, published as dopaminejs-plugin-*
 scripts/                      test runner, version checks, publish
