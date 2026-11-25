@@ -1,6 +1,6 @@
 # DopamineJS
 
-Progression mechanics for web apps: XP, levels, achievements and daily streaks, plus the particles, sound and UI overlay that go with them. A small 2D game engine sits underneath and is exported too.
+Gamification for any website: XP, levels, achievements and daily streaks, plus the confetti, particles, sound and UI overlay that go with them. It loads from one import, or from 3.4.0 one script tag. Course and training sites, blogs and docs, product onboarding, community and habit sites, web apps and games all use the same API.
 
 The core package has no runtime dependencies and ships its own TypeScript declarations.
 
