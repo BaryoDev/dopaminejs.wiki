@@ -27,6 +27,18 @@ rewards.getXPForNextLevel();
 - [Installation](Installation): packages, entry points, requirements.
 - [Quick Start](Quick-Start): rewards only, rewards with the overlay, and the one-line facade.
 
+## Recipes
+
+Each recipe is code from the [live demo](https://baryodev.github.io/dopaminejs/) or from a test.
+
+- [Video completion](Recipe-Video-Completion): XP and a celebration when a video ends.
+- [Course certificate](Recipe-Course-Certificate): a certificate after a lesson.
+- [Reading streak](Recipe-Reading-Streak): XP and a streak toast at the end of a post.
+- [Onboarding checklist](Recipe-Onboarding-Checklist): XP per step and a badge.
+- [Form completion](Recipe-Form-Completion): XP on submit.
+- [React](Recipe-React): XP from a component.
+- [Vue](Recipe-Vue): a host in a Vue component.
+
 ## The progression layer
 
 - [Reward System](Reward-System): XP, the level curve, games, achievements, streaks.

@@ -16,6 +16,8 @@ git push origin v2.4.0
 
 The tag must equal `v` plus the version in `packages/dopaminejs/package.json`, or the run fails before publishing.
 
+After a release that ships the script tag files, update the demo and the wiki too. Five wiki pages pin the version, the all-in-one script hash and the style.css hash: Recipe-Video-Completion, Recipe-Course-Certificate, Recipe-Reading-Streak, Recipe-Onboarding-Checklist and Recipe-Form-Completion. They are generated from the demo, so regenerate them with `node scripts/wiki-recipes.js <wiki clone>` after the demo moves, then commit and push the wiki.
+
 ## What the workflow does
 
 1. `npm ci`

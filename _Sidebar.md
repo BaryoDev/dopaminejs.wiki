@@ -4,6 +4,15 @@
 - [Installation](Installation)
 - [Quick Start](Quick-Start)
 
+**Recipes**
+- [Video completion](Recipe-Video-Completion)
+- [Course certificate](Recipe-Course-Certificate)
+- [Reading streak](Recipe-Reading-Streak)
+- [Onboarding checklist](Recipe-Onboarding-Checklist)
+- [Form completion](Recipe-Form-Completion)
+- [React](Recipe-React)
+- [Vue](Recipe-Vue)
+
 **Progression**
 - [Reward System](Reward-System)
 - [Events](Events)
